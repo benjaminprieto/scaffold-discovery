@@ -1,0 +1,14 @@
+# 01_docking.yaml
+# Configuration file for Scaffold Discovery Pipeline
+
+inputs:
+  # Define input paths here
+
+outputs:
+  # Define output paths here
+
+params:
+  # Define parameters here
+
+logging:
+  level: "INFO"

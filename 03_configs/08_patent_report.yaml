@@ -1,0 +1,52 @@
+# 08_patent_report.yaml
+# M08: Patent Report Generation
+# Generate patent document with claims and supporting data
+
+inputs:
+  rgroup_database_json: "06_out/07_rgroups/07_rgroup_database.json"
+  scaffold_ranking_csv: "06_out/06_scaffolds/06_scaffold_ranking.csv"
+  top100_sdf: "06_out/05_redocking/05_top100.sdf"
+  unique_scaffolds_sdf: "06_out/06_scaffolds/06_unique_scaffolds.sdf"
+
+outputs:
+  output_dir: "06_out/08_patent"
+  patent_report_pdf: "06_out/08_patent/08_patent_report.pdf"
+  patent_claims_txt: "06_out/08_patent/08_patent_claims.txt"
+  scaffold_images_dir: "06_out/08_patent/08_scaffold_images"
+  diversity_table_xlsx: "06_out/08_patent/08_diversity_table.xlsx"
+  summary_json: "06_out/08_patent/08_summary.json"
+
+params:
+  # Report configuration
+  report_title: "Kinase Inhibitor Scaffold Discovery for Metastasis"
+  top_n_scaffolds: 20  # Number of scaffolds to include in patent
+
+  # Claim generation
+  claim_style: "markush"  # markush, genus, hybrid
+  include_exemplary_compounds: true
+  n_exemplary_per_scaffold: 3
+
+  # Content sections
+  include_sections:
+    executive_summary: true
+    scaffold_overview: true
+    diversity_analysis: true
+    synthetic_accessibility: true
+    docking_scores: true
+    rgroup_tables: true
+    chemical_structures: true
+
+  # Visualization
+  scaffold_image_size: [400, 300]  # Width, height in pixels
+  highlight_attachment_points: true
+
+  # Output format
+  generate_pdf: true
+  generate_docx: false
+  generate_html: false
+
+  # Language
+  language: "en"  # en, es
+
+logging:
+  level: "INFO"

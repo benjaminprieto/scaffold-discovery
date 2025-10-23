@@ -1,0 +1,77 @@
+# 01b_process_docking_hits.yaml
+# M01b: Process Docking Hits
+# Convert docking output (MOL2) to standardized SDF with descriptors
+
+inputs:
+  # Raw docking hits (MOL2 format from docking software)
+  docking_hits_mol2: "06_out/01_docking/01_raw_hits.mol2"
+
+  # Alternative: folder with individual MOL2 files
+  # docking_hits_folder: "06_out/01_docking/raw_mol2_hits/"
+
+outputs:
+  output_dir: "06_out/01_docking"
+  processed_sdf: "06_out/01_docking/01_top5000.sdf"
+  qc_csv: "06_out/01_docking/01b_qc_report.csv"
+  stats_json: "06_out/01_docking/01b_processing_stats.json"
+
+params:
+  # 3D coordinate handling - CRITICAL for docking poses
+  preserve_docking_coords: true  # Never re-generate 3D - keep docking pose
+  validate_3d: true              # Strict check: must have 3D coords
+
+  # Chemistry processing
+  sanitize: true                 # RDKit sanitization
+  add_hydrogens: false           # Docking usually includes H already
+
+  # Descriptor calculation
+  calculate_descriptors: true
+  descriptors:
+    - "MW"           # Molecular weight
+    - "LogP"         # Lipophilicity (SlogP)
+    - "HBD"          # H-bond donors
+    - "HBA"          # H-bond acceptors
+    - "TPSA"         # Topological polar surface area
+    - "nRotB"        # Rotatable bonds
+    - "nRings"       # Total ring count
+    - "nAromRings"   # Aromatic ring count
+    - "nHeavyAtoms"  # Heavy atom count
+    - "FractionCsp3" # Fraction of sp3 carbons
+    - "SA"           # Synthetic accessibility score
+
+  # Docking score handling
+  score_property_name: "docking_score"
+
+  # Try these property names if score_property_name not found
+  score_alternative_names:
+    - "r_i_docking_score"      # Glide
+    - "r_i_glide_gscore"       # Glide
+    - "Gold.PLP.Fitness"       # GOLD PLP
+    - "Gold.Chemscore.Fitness" # GOLD Chemscore
+    - "minimizedAffinity"      # Vina
+    - "vina_affinity"          # Vina
+    - "SCORE"                  # Generic
+    - "score"                  # Generic (lowercase)
+
+  # Deduplication
+  deduplicate: true
+  dedup_by: "inchikey"    # inchikey (recommended) or smiles
+  keep_best_score: true   # If duplicate, keep molecule with best (lowest) score
+
+  # Quality control
+  remove_failed_sanitization: true
+  remove_missing_3d: true
+  remove_invalid_chemistry: true
+  max_failures_allowed: 200  # Stop processing if too many failures
+
+  # Output limit
+  max_molecules: 5000  # Maximum molecules to output (TOP 5000)
+
+logging:
+  level: "INFO"
+
+# NOTES:
+# 1. This module PRESERVES docking poses - no 3D regeneration
+# 2. Molecules without 3D coords will be REJECTED
+# 3. Docking scores must be present in MOL2 properties
+# 4. Output is sorted by docking score (best first)

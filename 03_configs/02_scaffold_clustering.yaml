@@ -1,0 +1,30 @@
+# 02_scaffold_clustering.yaml
+# M02: Scaffold Clustering
+# Extract Murcko scaffolds and cluster molecules by scaffold
+
+inputs:
+  docking_hits_sdf: "06_out/01_docking/01_top5000.sdf"
+
+outputs:
+  output_dir: "06_out/02_clustering"
+  scaffold_clusters_json: "06_out/02_clustering/02_scaffold_clusters.json"
+  scaffold_stats_csv: "06_out/02_clustering/02_scaffold_stats.csv"
+  unique_scaffolds_sdf: "06_out/02_clustering/02_unique_scaffolds.sdf"
+  diversity_plot_png: "06_out/02_clustering/02_scaffold_diversity.png"
+
+params:
+  # Scaffold extraction
+  scaffold_type: "murcko"  # murcko, bemis_murcko, generic
+
+  # Filtering
+  min_molecules_per_scaffold: 1  # Minimum molecules to keep scaffold
+  max_scaffolds: null  # null = no limit, or set to 100
+
+  # Analysis
+  calculate_diversity: true  # Generate diversity metrics
+
+  # Output control
+  save_scaffold_structures: true  # Save 2D structures of unique scaffolds
+
+logging:
+  level: "INFO"

@@ -1,0 +1,39 @@
+# 06_scaffold_extraction.yaml
+# M06: Scaffold Extraction from TOP 100
+# Extract unique scaffolds and cluster by MCS
+
+inputs:
+  top100_sdf: "06_out/05_redocking/05_top100.sdf"
+
+outputs:
+  output_dir: "06_out/06_scaffolds"
+  unique_scaffolds_sdf: "06_out/06_scaffolds/06_unique_scaffolds.sdf"
+  scaffold_to_molecules_json: "06_out/06_scaffolds/06_scaffold_to_molecules.json"
+  scaffold_ranking_csv: "06_out/06_scaffolds/06_scaffold_ranking.csv"
+  scaffold_tree_png: "06_out/06_scaffolds/06_scaffold_tree.png"
+
+params:
+  # Scaffold extraction
+  scaffold_type: "murcko"  # murcko, bemis_murcko
+
+  # MCS clustering
+  use_mcs_clustering: true
+  mcs_threshold: 0.6  # Tanimoto similarity for MCS grouping
+
+  # Ranking criteria
+  ranking_weights:
+    n_molecules: 0.3      # 30% - Number of molecules with this scaffold
+    avg_score: 0.4        # 40% - Average docking score
+    diversity: 0.2        # 20% - Internal diversity of molecules
+    novelty: 0.1          # 10% - Scaffold novelty
+
+  # Filtering
+  min_molecules_per_scaffold: 1  # Minimum to include
+  target_scaffolds: 30           # Target number for patent (20-50)
+
+  # Visualization
+  generate_tree: true            # Scaffold similarity dendrogram
+  generate_images: true          # 2D structure images
+
+logging:
+  level: "INFO"

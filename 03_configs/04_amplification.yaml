@@ -1,0 +1,40 @@
+# 04_amplification.yaml
+# M04: Scaffold-Aware Amplification
+# Expand each scaffold by searching Namiki library
+
+inputs:
+  diverse_set_sdf: "06_out/03_sampling/03_diverse_set.sdf"
+  scaffold_clusters_json: "06_out/02_clustering/02_scaffold_clusters.json"
+  namiki_library_sdf: "04_data/raw/namiki/namiki_5M.sdf"
+
+outputs:
+  output_dir: "06_out/04_amplification"
+  amplified_sdf: "06_out/04_amplification/04_amplified.sdf"
+  amplification_log_csv: "06_out/04_amplification/04_amplification_log.csv"
+  scaffold_expansion_json: "06_out/04_amplification/04_scaffold_expansion.json"
+
+params:
+  # Amplification strategy
+  method: "substructure_search"  # substructure_search, similarity, hybrid
+
+  # Per-scaffold expansion
+  top_k_per_scaffold: 30  # Target molecules per scaffold
+
+  # Similarity parameters (if using similarity method)
+  similarity_threshold: 0.6  # Tanimoto threshold
+  fingerprint_type: "morgan"  # morgan, rdkit, maccs
+  fingerprint_radius: 2       # For Morgan fingerprints
+
+  # Filtering
+  deduplication: true  # Remove duplicates by InChIKey
+  keep_best_score: true  # If duplicate, keep best docking score
+
+  # Performance
+  max_library_scan: null  # null = full library, or set limit for testing
+
+  # Fallback for rare scaffolds
+  use_generative_fallback: false  # Use BRICS if <10 variants found
+  min_variants_threshold: 10      # Trigger for fallback
+
+logging:
+  level: "INFO"

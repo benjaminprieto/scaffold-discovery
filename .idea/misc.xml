@@ -3,5 +3,5 @@
   <component name="Black">
     <option name="sdkName" value="scaffold_env" />
   </component>
-  <component name="ProjectRootManager" version="2" project-jdk-name="scaffold_env" project-jdk-type="Python SDK" />
+  <component name="ProjectRootManager" version="2" project-jdk-name="scaffold_discovery_env" project-jdk-type="Python SDK" />
 </project>

@@ -1,0 +1,39 @@
+# 07_rgroup_analysis.yaml
+# M07: R-Group Diversity Analysis
+# Extract and analyze R-groups for each scaffold
+
+inputs:
+  unique_scaffolds_sdf: "06_out/06_scaffolds/06_unique_scaffolds.sdf"
+  scaffold_to_molecules_json: "06_out/06_scaffolds/06_scaffold_to_molecules.json"
+  top100_sdf: "06_out/05_redocking/05_top100.sdf"
+
+outputs:
+  output_dir: "06_out/07_rgroups"
+  rgroup_database_json: "06_out/07_rgroups/07_rgroup_database.json"
+  rgroup_diversity_csv: "06_out/07_rgroups/07_rgroup_diversity.csv"
+  rgroup_frequency_csv: "06_out/07_rgroups/07_rgroup_frequency.csv"
+  diversity_heatmap_png: "06_out/07_rgroups/07_diversity_heatmap.png"
+
+params:
+  # R-group extraction
+  attachment_point_detection: "automatic"  # automatic, manual
+  max_rgroups_per_position: 100  # Limit for large datasets
+
+  # Diversity calculation
+  diversity_metric: "combinatorial"  # combinatorial, shannon, simpson
+
+  # Filtering
+  min_heavy_atoms: 1   # Minimum size for R-group
+  max_heavy_atoms: 20  # Maximum size for R-group
+
+  # Grouping
+  cluster_similar_rgroups: true  # Group similar R-groups
+  rgroup_similarity_threshold: 0.8  # Tanimoto for grouping
+
+  # Visualization
+  generate_heatmap: true
+  generate_rgroup_images: true
+  max_rgroups_to_visualize: 50
+
+logging:
+  level: "INFO"

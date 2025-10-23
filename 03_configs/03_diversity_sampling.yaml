@@ -1,0 +1,34 @@
+# 03_diversity_sampling.yaml
+# M03: Diversity Sampling
+# Select TOP N molecules per scaffold to guarantee diversity
+
+inputs:
+  scaffold_clusters_json: "06_out/02_clustering/02_scaffold_clusters.json"
+  docking_hits_sdf: "06_out/01_docking/01_top5000.sdf"
+
+outputs:
+  output_dir: "06_out/03_sampling"
+  diverse_set_sdf: "06_out/03_sampling/03_diverse_set.sdf"
+  scaffold_coverage_csv: "06_out/03_sampling/03_scaffold_coverage.csv"
+  rejected_safety_csv: "06_out/03_sampling/03_rejected_safety.csv"
+  sampling_stats_json: "06_out/03_sampling/03_sampling_stats.json"
+
+params:
+  # Diversity sampling strategy
+  n_per_scaffold: 5  # Number of molecules to select per scaffold
+  max_scaffolds: 50  # Maximum number of scaffolds to include
+
+  # Selection criteria within each scaffold
+  selection_method: "top_score"  # top_score, diverse, random
+
+  # Safety filters (very permissive)
+  apply_pains: true       # Filter PAINS compounds
+  apply_reactive: true    # Filter reactive groups
+  min_mw: 150.0           # Daltons
+  max_mw: 800.0           # Daltons
+
+  # Output control
+  target_total_molecules: 250  # Approximate target (50 scaffolds × 5)
+
+logging:
+  level: "INFO"

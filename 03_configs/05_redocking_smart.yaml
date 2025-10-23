@@ -1,0 +1,52 @@
+# 05_redocking_smart.yaml
+# M05: Re-Docking + Smart Multi-Criteria Ranking
+# Validate amplified molecules and rank by multiple criteria
+
+inputs:
+  amplified_sdf: "06_out/04_amplification/04_amplified.sdf"
+  protein_pdb: "04_data/raw/protein/target_protein.pdb"
+  grid_box: "04_data/raw/protein/grid.json"
+  scaffold_clusters_json: "06_out/02_clustering/02_scaffold_clusters.json"
+
+outputs:
+  output_dir: "06_out/05_redocking"
+  redocked_all_sdf: "06_out/05_redocking/05_redocked_all.sdf"
+  redocking_scores_csv: "06_out/05_redocking/05_redocking_scores.csv"
+  top100_sdf: "06_out/05_redocking/05_top100.sdf"
+  redocking_stats_json: "06_out/05_redocking/05_redocking_stats.json"
+  ranking_details_csv: "06_out/05_redocking/05_ranking_details.csv"
+
+params:
+  # Docking configuration
+  docking_software: "glide"  # glide, gold, vina
+  exhaustiveness: 8
+
+  # Multi-criteria ranking weights
+  ranking:
+    weight_docking_score: 0.50    # 50% weight on docking score
+    weight_diversity_bonus: 0.30  # 30% weight on scaffold diversity
+    weight_novelty_score: 0.20    # 20% weight on scaffold novelty
+
+  # Diversity bonus calculation
+  diversity_bonus:
+    scaffold_count_0: 1.0      # Bonus if scaffold has 0 molecules in TOP 100
+    scaffold_count_1_3: 0.7    # Bonus if scaffold has 1-3 molecules
+    scaffold_count_4_5: 0.4    # Bonus if scaffold has 4-5 molecules
+    scaffold_count_6plus: 0.0  # No bonus if scaffold has >5 molecules
+
+  # Novelty score (based on frequency in original 5K)
+  novelty_score:
+    rare_threshold: 20         # <20 molecules in 5K = rare (score 1.0)
+    uncommon_threshold: 100    # 20-100 = uncommon (score 0.7)
+    common_threshold: 500      # 100-500 = common (score 0.4)
+    # >500 = very common (score 0.2)
+
+  # Selection
+  top_n: 100  # Final selection
+
+  # Score normalization
+  score_range_min: -15.0  # Expected docking score range
+  score_range_max: -5.0
+
+logging:
+  level: "INFO"
